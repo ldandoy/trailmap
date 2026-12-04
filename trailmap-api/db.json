@@ -1,7 +1,47 @@
 {
-    "sentiers": [
-        { "id": 1, "nom": "Cascade du Hérisson", "difficulte": "Facile", "distanceKm": 7, "photo": "/images/photo1.jpg" },
-        { "id": 2, "nom": "Crêtes du Jura", "difficulte": "Difficile", "distanceKm": 14, "photo": "/images/photo2.jpg" },
-        { "id": 3, "nom": "Lac de Chalain", "difficulte": "Moyen", "distanceKm": 9, "photo": "/images/photo3.jpg" }
-    ]
+  "sentiers": [
+    {
+      "id": "1",
+      "nom": "Cascade du Hérisson",
+      "difficulte": "Facile",
+      "distanceKm": 7,
+      "photo": "/images/photo1.jpg"
+    },
+    {
+      "id": "2",
+      "nom": "Crêtes du Jura",
+      "difficulte": "Difficile",
+      "distanceKm": 14,
+      "photo": "/images/photo2.jpg"
+    },
+    {
+      "id": "3",
+      "nom": "Lac de Chalain",
+      "difficulte": "Moyen",
+      "distanceKm": 9,
+      "photo": "/images/photo3.jpg"
+    },
+    {
+      "nom": "tour effel",
+      "difficulte": "0",
+      "distanceKm": 12,
+      "photo": "https://picsum.photos/seed/tour%20effel/400/300",
+      "id": "8dDhLovczNA"
+    },
+    {
+      "nom": "anglet",
+      "difficulte": "4",
+      "distanceKm": 4,
+      "photo": "https://picsum.photos/seed/anglet/400/300",
+      "id": "FrBB1uFVMTE"
+    },
+    {
+      "nom": "Anglet",
+      "difficulte": "5",
+      "distanceKm": 34,
+      "photo": "https://picsum.photos/seed/Anglet/400/300",
+      "id": "6fFs_Ge_Fmw"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

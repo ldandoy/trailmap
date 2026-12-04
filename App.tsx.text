@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { FlatList, Pressable, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, Text, TextInput, View } from 'react-native';
 import {Card as TrailCard} from './components/Card';
 import { type Trail } from './types/trail';
 import { stylesApp as styles } from './styles';
@@ -11,20 +11,47 @@ export default function App() {
   const [count, setCount] = useState(0);
   const [recherche, setRecherche] = useState('');
   const [trails, setTrails] = useState<Trail[]>([]);
+  const [chargement, setChargement] = useState(true);
+  const [erreur, setErreur] = useState<string | null>(null)
+  const [refreshing, setRefreshing] = useState(false)
+
+  const charger = async () => {
+    try {
+      setErreur(null)
+      const datas = await getTrails()
+      setTrails(datas)
+    } catch (e) {
+      setErreur("Impossible de charger les sentiers. L'API est-elle lancée ?")
+    }
+  }
+
+  const rafraichir = () => {
+    setRefreshing(true)
+    charger().finally(() => setRefreshing(false))   // un vrai appel réseau
+  }
 
   useEffect(() => {
-    const fetchData = async () => {
-      const trails = await getTrails();
-      // console.log('Trails fetched in App:', trails);
-      setTrails(trails);
-    };
-    
-    fetchData();
+    charger().finally(() => setChargement(false))
   }, []);
 
   const resultats = trails.filter((s) =>
     s.nom.toLowerCase().includes(recherche.toLowerCase()),
   );
+
+  if (chargement) {
+    return <ActivityIndicator size="large" color="#135635" style={styles.centre} />
+  }
+
+  if (erreur) {
+    return (
+      <View style={styles.centre}>
+        <Text style={styles.erreur}>{erreur}</Text>
+        <Pressable onPress={() => { setChargement(true); charger().finally(() => setChargement(false)) }}>
+          <Text style={styles.reessayer}>Réessayer</Text>
+        </Pressable>
+      </View>
+    )
+  }
 
   return (
     <View style={styles.container}>
@@ -44,21 +71,6 @@ export default function App() {
         <TextInput placeholder="Rechercher un sentier…"
         value={recherche} onChangeText={setRecherche} />
       </View>
-      {/*<ScrollView>
-        {resultats.map((sentier) => (
-          <Card 
-            key={sentier.id}
-            nom={sentier.nom}
-            difficulte={sentier.difficulte}
-            distanceKm={sentier.distanceKm}
-            photo={sentier.photo}
-          />
-        ))}
-
-        {resultats.length === 0 && (
-          <Text>Aucun sentier trouvé pour « {recherche} »</Text>
-        )}
-      </ScrollView>*/}
 
       <FlatList
         data={resultats}
@@ -71,6 +83,8 @@ export default function App() {
         />}
         ItemSeparatorComponent={() => <View style={styles.separateur} />}
         ListEmptyComponent={<Text style={styles.vide}>Aucun sentier trouvé</Text>}
+        refreshing={refreshing}
+        onRefresh={rafraichir}
       />
 
       <StatusBar style="auto" />
